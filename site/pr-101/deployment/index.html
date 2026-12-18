@@ -1,0 +1,1820 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="GitHub Actions workflow, которые используются в проекте.">
+      
+      
+      
+        <link rel="canonical" href="https://putevka-v-zhizn.github.io/docs-previews/pr-101/deployment/">
+      
+      
+        <link rel="prev" href="../development-mcp/">
+      
+      
+        <link rel="next" href="../production-topology/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Деплой - Путёвка в жизнь</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="Путёвка в жизнь" class="md-header__button md-logo" aria-label="Путёвка в жизнь" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Путёвка в жизнь
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Деплой
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Переключиться на тёмную тему"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Переключиться на тёмную тему" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Переключиться на светлую тему"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Переключиться на светлую тему" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Putevka-v-zhizn/putevka-v-zhizn" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Putevka-v-zhizn/putevka-v-zhizn
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Путёвка в жизнь" class="md-nav__button md-logo" aria-label="Путёвка в жизнь" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Путёвка в жизнь
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Putevka-v-zhizn/putevka-v-zhizn" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Putevka-v-zhizn/putevka-v-zhizn
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Проект
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Проект
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../family-income-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Семья и доход — проект первой итерации
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разработка
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Разработка
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Локальный запуск
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development-mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Инструменты MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сервисы
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Сервисы
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ai-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI-сервис
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telegram-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Telegram-сервис
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Закрытый MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Эксплуатация
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Эксплуатация
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Деплой
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Деплой
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тесты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beta-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beta-сервер
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QA-сервер
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="QA-сервер">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qa-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура QA-контура
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что должно быть готово перед запуском
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qa-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как поднять QA-контур
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как поднять PostgreSQL для QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS для QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH-ключ для GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secrets-github-environment-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets для GitHub Environment qa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghcr-docker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GHCR и Docker image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск и остановка QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Документация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Документация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Публичный предпросмотр из PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Статистика запросов PostgreSQL в production
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Топология production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Логи production
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Резервные копии PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Тесты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Production
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#beta-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Beta-сервер
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QA-сервер
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="QA-сервер">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#qa-_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Архитектура QA-контура
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что должно быть готово перед запуском
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qa-_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как поднять QA-контур
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#postgresql-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как поднять PostgreSQL для QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dns-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS для QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH-ключ для GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#secrets-github-environment-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Secrets для GitHub Environment qa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ghcr-docker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GHCR и Docker image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск и остановка QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting-qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting QA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Документация
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Документация">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Публичный предпросмотр из PR
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Статистика запросов PostgreSQL в production
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">Деплой</h1>
+<p>Закрытый MCP для разработки и его автодеплой описаны в <a href="../development-mcp/">отдельной инструкции</a>.</p>
+<p>В репозитории используются GitHub Actions для тестов, деплоя beta-сервера, QA-сервера, AI-worker и публикации документации.</p>
+<h2 id="_2">Тесты</h2>
+<p>Workflow:</p>
+<div class="highlight"><pre><span></span><code>.github/workflows/tests.yml
+</code></pre></div>
+<p>Workflow устанавливает Python-зависимости, запускает Django-тесты с coverage и загружает <code>coverage.xml</code> как artifact.</p>
+<h2 id="production">Production</h2>
+<p>Workflow <strong>Deploy Production</strong> ждёт HTTP <code>200</code> от <code>/readyz</code>. Он обращается к опубликованному loopback-порту сервиса <code>web</code>, который возвращает <code>docker compose port web 8000</code>, и передаёт <code>PROD_HEALTHCHECK_HOST</code> как заголовок <code>Host</code>. Проверка готовности выполняет <code>SELECT 1</code> и при недоступном PostgreSQL возвращает <code>503 unavailable</code>. Публичный <code>/healthz</code> возвращает <code>200 ok</code> без обращения к базе.</p>
+<p>Перед выкладкой скопируй <code>deploy/production/nginx/putevka-internal-probes.conf</code> в <code>/etc/nginx/snippets/</code> и добавь <code>include /etc/nginx/snippets/putevka-internal-probes.conf;</code> в каждый публичный блок <code>server</code> сайта перед редиректами. Проверь конфигурацию через <code>nginx -t</code> и перечитай её через <code>systemctl reload nginx</code>. Через публичный Nginx <code>/readyz</code> и <code>/metrics</code> должны возвращать <code>404</code>.</p>
+<h2 id="beta-">Beta-сервер</h2>
+<p>Workflow:</p>
+<div class="highlight"><pre><span></span><code>.github/workflows/deploy-beta.yml
+</code></pre></div>
+<p>Ветки, которые заканчиваются на <code>--beta</code>, деплоятся на beta-сервер. Workflow синхронизирует репозиторий по SSH и запускает стек через Docker Compose.</p>
+<p>Нужная конфигурация:</p>
+<ul>
+<li><code>BETA_DEPLOY_HOST</code></li>
+<li><code>BETA_DEPLOY_USER</code></li>
+<li><code>BETA_DEPLOY_SSH_KEY</code></li>
+<li><code>BETA_DEPLOY_PATH</code></li>
+<li>опционально <code>BETA_DEPLOY_ENV_FILE</code></li>
+</ul>
+<h2 id="qa-">QA-сервер</h2>
+<p>Workflow:</p>
+<div class="highlight"><pre><span></span><code>.github/workflows/deploy-qa.yml
+</code></pre></div>
+<p>Ветки, которые заканчиваются на <code>--qa</code>, автоматически собираются в GitHub Actions, публикуются в GHCR и деплоятся на окружение <code>qa</code>. Этот же workflow можно запустить вручную через <code>workflow_dispatch</code>:</p>
+<ul>
+<li><code>action=deploy</code> собирает image, пушит его в GHCR и поднимает сервис на QA-сервере;</li>
+<li><code>action=stop</code> останавливает QA-стек через <code>docker compose down --remove-orphans</code>.</li>
+</ul>
+<p>QA использует <code>docker-compose.qa.yml</code>. В этом compose-файле нет контейнера Postgres: приложение подключается к внешней базе через <code>DATABASE_URL</code>. HTTPS и редирект с HTTP обслуживает Caddy, который проксирует запросы в Django-сервис внутри Docker-сети.</p>
+<p>Нужная конфигурация GitHub Environment <code>qa</code>:</p>
+<ul>
+<li><code>QA_DEPLOY_HOST</code></li>
+<li><code>QA_DEPLOY_USER</code></li>
+<li><code>QA_DEPLOY_SSH_KEY</code></li>
+<li><code>QA_DEPLOY_PATH</code></li>
+<li><code>QA_DATABASE_URL</code></li>
+<li><code>QA_DOMAIN</code></li>
+<li>опционально <code>QA_DEPLOY_ENV_FILE</code></li>
+</ul>
+<p><code>QA_DOMAIN</code> должен указывать DNS A/AAAA-записью на QA-сервер. На сервере должны быть открыты входящие порты <code>80</code> и <code>443</code>, чтобы Caddy мог выпустить и продлевать Let's Encrypt сертификаты.</p>
+<p><code>QA_DEPLOY_ENV_FILE</code> хранит остальные переменные приложения, например <code>SECRET_KEY</code>, токены интеграций, <code>DOZZLE_PORT</code> и настройки логирования. Workflow всегда дописывает в <code>.env</code> значения <code>DATABASE_URL</code>, <code>APP_IMAGE</code>, <code>QA_DOMAIN</code>, <code>ALLOWED_HOSTS</code>, <code>CSRF_TRUSTED_ORIGINS</code> и <code>BASE_URL</code>.</p>
+<p>Остановка QA-сервиса не удаляет внешнюю БД, локальные media/log/static директории, Docker images и volume с сертификатами Caddy.</p>
+<h3 id="qa-_1">Архитектура QA-контура</h3>
+<p>QA-контур состоит из нескольких независимых частей:</p>
+<div class="highlight"><pre><span></span><code>GitHub Actions
+  -&gt; собирает Docker image
+  -&gt; публикует image в GHCR
+  -&gt; подключается к QA-серверу по SSH
+  -&gt; записывает .env
+  -&gt; запускает docker-compose.qa.yml
+
+QA-сервер
+  -&gt; caddy принимает HTTP/HTTPS на 80/443
+  -&gt; caddy выпускает Let's Encrypt сертификат
+  -&gt; caddy проксирует запросы в web:8000
+  -&gt; web запускает Django-приложение
+  -&gt; web подключается к внешнему PostgreSQL через DATABASE_URL
+
+PostgreSQL
+  -&gt; не входит в docker-compose.qa.yml
+  -&gt; живёт отдельно: managed DB, отдельный сервер или host-level PostgreSQL
+</code></pre></div>
+<p>В <code>docker-compose.qa.yml</code> нет сервиса <code>db</code>. Это сделано специально: QA-приложение не должно поднимать PostgreSQL-контейнер, а должно получать строку подключения через <code>QA_DATABASE_URL</code>.</p>
+<h3 id="_3">Что должно быть готово перед запуском</h3>
+<p>Перед первым деплоем проверь:</p>
+<ul>
+<li>есть QA-сервер с публичным IP;</li>
+<li>на сервере установлен Docker и Docker Compose plugin;</li>
+<li>на сервере открыты входящие порты <code>22</code>, <code>80</code>, <code>443</code>;</li>
+<li>домен или поддомен указывает на публичный IP QA-сервера;</li>
+<li>PostgreSQL создан и доступен с QA-сервера или из Docker-контейнера;</li>
+<li>в GitHub создан Environment <code>qa</code>;</li>
+<li>в Environment <code>qa</code> добавлены все обязательные secrets;</li>
+<li>у deploy-пользователя есть доступ к Docker на QA-сервере;</li>
+<li>ветка для автодеплоя заканчивается на <code>--qa</code>.</li>
+</ul>
+<h3 id="qa-_2">Как поднять QA-контур</h3>
+<p>На QA-сервере должны быть установлены Docker и Docker Compose:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>--version
+docker<span class="w"> </span>compose<span class="w"> </span>version
+</code></pre></div>
+<p>Если Docker ещё не установлен на Ubuntu, установи его по официальному способу для своей ОС. После установки проверь, что команда <code>docker compose version</code> работает именно как Docker Compose plugin, а не только старый бинарник <code>docker-compose</code>.</p>
+<p>Пользователь, под которым GitHub Actions подключается по SSH, должен иметь право запускать Docker. Обычно его добавляют в группу <code>docker</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span>USER
+</code></pre></div>
+<p>Вместо <code>USER</code> укажи значение из GitHub secret <code>QA_DEPLOY_USER</code>. Например, если <code>QA_DEPLOY_USER=deploy</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span>deploy
+</code></pre></div>
+<p>После изменения групп нужно завершить старую SSH-сессию и зайти заново. Самый надёжный вариант — перезагрузить сервер:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>reboot
+</code></pre></div>
+<p>После перезахода проверь Docker именно под deploy-пользователем, без <code>sudo</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+docker<span class="w"> </span>compose<span class="w"> </span>version
+</code></pre></div>
+<p>Если <code>docker ps</code> падает с ошибкой доступа к <code>/var/run/docker.sock</code>, GitHub Actions тоже не сможет выполнить deploy.</p>
+<p>Открой входящие порты:</p>
+<div class="highlight"><pre><span></span><code>22/tcp   SSH
+80/tcp   HTTP и выпуск Let's Encrypt сертификата
+443/tcp  HTTPS
+</code></pre></div>
+<p>Если firewall управляется через <code>ufw</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>OpenSSH
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">80</span>/tcp
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">443</span>/tcp
+sudo<span class="w"> </span>ufw<span class="w"> </span>status
+</code></pre></div>
+<p>Если на сервере уже установлен nginx, apache, другой Caddy или Traefik, проверь, что они не занимают <code>80</code> и <code>443</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-tulpn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">':80|:443'</span>
+</code></pre></div>
+<p>Для QA compose эти порты должен занять контейнер <code>caddy</code>. Если порт занят другим сервисом, Caddy не стартует и HTTPS не поднимется.</p>
+<p>Создай директорию деплоя:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/putevka-qa
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span><span class="nv">$USER</span>:<span class="nv">$USER</span><span class="w"> </span>/opt/putevka-qa
+</code></pre></div>
+<p>Значение <code>/opt/putevka-qa</code> используется в GitHub secret <code>QA_DEPLOY_PATH</code>.</p>
+<p>Workflow сам создаст внутри этой директории:</p>
+<div class="highlight"><pre><span></span><code>.env
+docker-compose.qa.yml
+deploy/qa/Caddyfile
+media/
+staticfiles/
+logs/
+</code></pre></div>
+<p><code>media</code>, <code>staticfiles</code> и <code>logs</code> сохраняются между деплоями и не удаляются при <code>action=stop</code>.</p>
+<h3 id="postgresql-qa">Как поднять PostgreSQL для QA</h3>
+<p>База QA не поднимается в <code>docker-compose.qa.yml</code>. Используй managed PostgreSQL или отдельный PostgreSQL на сервере/отдельной машине.</p>
+<p>Рекомендуемые варианты:</p>
+<ul>
+<li>managed PostgreSQL у облачного провайдера: проще для бэкапов, TLS и доступов;</li>
+<li>PostgreSQL на отдельном сервере: удобно, если уже есть инфраструктура;</li>
+<li>PostgreSQL на том же QA-сервере как системный сервис: нормально для небольшого QA-контура;</li>
+<li>PostgreSQL в отдельном compose/контейнере вне <code>docker-compose.qa.yml</code>: допустимо, но это уже отдельный контур БД, а не часть app deploy.</li>
+</ul>
+<p>Пример установки PostgreSQL на Ubuntu-сервере:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>postgresql<span class="w"> </span>postgresql-contrib
+</code></pre></div>
+<p>Создай пользователя и базу:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>psql
+</code></pre></div>
+<p>Внутри <code>psql</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">putevka_qa</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'ЗАМЕНИ_НА_СЛОЖНЫЙ_ПАРОЛЬ'</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">putevka_qa</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">putevka_qa</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">putevka_qa</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">putevka_qa</span><span class="p">;</span>
+<span class="err">\</span><span class="n">q</span>
+</code></pre></div>
+<p>Проверь локальное подключение на сервере PostgreSQL:</p>
+<div class="highlight"><pre><span></span><code>psql<span class="w"> </span><span class="s2">"postgresql://putevka_qa:ПАРОЛЬ@127.0.0.1:5432/putevka_qa?sslmode=disable"</span>
+</code></pre></div>
+<p>Если PostgreSQL стоит на отдельном сервере или должен принимать подключения не только с <code>localhost</code>, настрой <code>listen_addresses</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/postgresql/*/main/postgresql.conf
+</code></pre></div>
+<p>Пример:</p>
+<div class="highlight"><pre><span></span><code>listen_addresses = '127.0.0.1,PRIVATE_SERVER_IP'
+</code></pre></div>
+<p>Где <code>PRIVATE_SERVER_IP</code> — приватный IP сервера PostgreSQL, если QA-сервер подключается к нему по приватной сети.</p>
+<p>И разреши доступ в <code>pg_hba.conf</code> только с нужного адреса QA-сервера:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/postgresql/*/main/pg_hba.conf
+</code></pre></div>
+<p>Пример:</p>
+<div class="highlight"><pre><span></span><code>host    putevka_qa    putevka_qa    QA_SERVER_PRIVATE_IP/32    scram-sha-256
+</code></pre></div>
+<p>Если PostgreSQL и Docker находятся на одном сервере, а приложение подключается из контейнера через bridge-сеть, есть два рабочих подхода.</p>
+<p>Первый подход — разрешить Docker subnet:</p>
+<div class="highlight"><pre><span></span><code>host    putevka_qa    putevka_qa    172.16.0.0/12    scram-sha-256
+</code></pre></div>
+<p>Второй подход — подключаться к PostgreSQL по IP docker bridge gateway. Его можно посмотреть так:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>docker0
+</code></pre></div>
+<p>Обычно это <code>172.17.0.1</code>. Тогда <code>QA_DATABASE_URL</code> может выглядеть так:</p>
+<div class="highlight"><pre><span></span><code>postgresql://putevka_qa:ПАРОЛЬ@172.17.0.1:5432/putevka_qa?sslmode=disable
+</code></pre></div>
+<p>В этом случае PostgreSQL должен слушать этот адрес или все нужные адреса, а <code>pg_hba.conf</code> должен разрешать подключение из Docker subnet.</p>
+<p>Перезапусти PostgreSQL:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>postgresql
+</code></pre></div>
+<p>Проверь подключение с того места, откуда будет подключаться приложение. Если проверяешь с QA-сервера:</p>
+<div class="highlight"><pre><span></span><code>psql<span class="w"> </span><span class="s2">"postgresql://putevka_qa:ПАРОЛЬ@DB_HOST:5432/putevka_qa?sslmode=disable"</span>
+</code></pre></div>
+<p>Если контейнеры уже запущены, можно проверить из контейнера приложения:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/putevka-qa
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>dbshell
+</code></pre></div>
+<p>Итоговое значение <code>QA_DATABASE_URL</code>:</p>
+<div class="highlight"><pre><span></span><code>postgresql://putevka_qa:ПАРОЛЬ@DB_HOST:5432/putevka_qa?sslmode=disable
+</code></pre></div>
+<p>Если используется managed PostgreSQL с TLS:</p>
+<div class="highlight"><pre><span></span><code>postgresql://putevka_qa:ПАРОЛЬ@DB_HOST:5432/putevka_qa?sslmode=require
+</code></pre></div>
+<p>Для QA не используй production-базу. Заведи отдельную базу, отдельного пользователя и отдельный пароль.</p>
+<h3 id="dns-qa">DNS для QA</h3>
+<p>Для домена вида <code>qa.example.com</code> добавь DNS-запись:</p>
+<div class="highlight"><pre><span></span><code>Type: A
+Name: qa
+Value: PUBLIC_IP_QA_SERVER
+TTL: 300 или Auto
+</code></pre></div>
+<p><code>A</code> запись указывает домен на IPv4. Если у сервера есть только IPv4, достаточно только этой записи.</p>
+<p>Если у сервера есть IPv6, добавь:</p>
+<div class="highlight"><pre><span></span><code>Type: AAAA
+Name: qa
+Value: IPv6_QA_SERVER
+TTL: 300 или Auto
+</code></pre></div>
+<p><code>AAAA</code> запись указывает домен на IPv6. Добавляй её только если сервер реально принимает трафик по IPv6 и firewall для IPv6 тоже настроен.</p>
+<p>Проверь, что домен указывает на QA-сервер:</p>
+<div class="highlight"><pre><span></span><code>nslookup<span class="w"> </span>qa.example.com
+</code></pre></div>
+<p>Дополнительно можно проверить с сервера:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://qa.example.com
+</code></pre></div>
+<p>До первого успешного деплоя ответ может быть ошибкой подключения. Главное, чтобы DNS уже резолвился в IP QA-сервера.</p>
+<p>Значение <code>qa.example.com</code> нужно записать в GitHub secret <code>QA_DOMAIN</code>.</p>
+<p>Для Caddy и Let's Encrypt важно:</p>
+<ul>
+<li><code>QA_DOMAIN</code> должен быть публично доступным доменом;</li>
+<li>DNS должен указывать на QA-сервер;</li>
+<li>порты <code>80</code> и <code>443</code> должны быть открыты снаружи;</li>
+<li>на этих портах не должен слушать другой сервис;</li>
+<li>если домен проксируется через Cloudflare, на первом запуске лучше использовать режим DNS only или корректный TLS mode.</li>
+</ul>
+<h3 id="ssh-github-actions">SSH-ключ для GitHub Actions</h3>
+<p>Создай ключ:</p>
+<div class="highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"github-actions-qa-deploy"</span><span class="w"> </span>-f<span class="w"> </span>qa_deploy_key
+</code></pre></div>
+<p>Команда создаст два файла:</p>
+<div class="highlight"><pre><span></span><code>qa_deploy_key      приватный ключ
+qa_deploy_key.pub  публичный ключ
+</code></pre></div>
+<p>Публичный ключ <code>qa_deploy_key.pub</code> добавь на QA-сервер в:</p>
+<div class="highlight"><pre><span></span><code>~/.ssh/authorized_keys
+</code></pre></div>
+<p>Проверь вход:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-i<span class="w"> </span>qa_deploy_key<span class="w"> </span>USER@QA_SERVER_IP
+</code></pre></div>
+<p>Если сервер просит пароль или не пускает, проверь права:</p>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>~/.ssh
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.ssh/authorized_keys
+</code></pre></div>
+<p>Приватный ключ <code>qa_deploy_key</code> добавь в GitHub secret <code>QA_DEPLOY_SSH_KEY</code>.</p>
+<p>Не добавляй публичный ключ в GitHub secret. В GitHub нужен именно приватный ключ, а публичный ключ должен лежать на сервере.</p>
+<h3 id="secrets-github-environment-qa">Secrets для GitHub Environment <code>qa</code></h3>
+<p>Создай environment <code>qa</code> в GitHub:</p>
+<div class="highlight"><pre><span></span><code>Repository -&gt; Settings -&gt; Environments -&gt; New environment -&gt; qa
+</code></pre></div>
+<p>Добавь secrets:</p>
+<div class="highlight"><pre><span></span><code>QA_DEPLOY_HOST      = IP или hostname QA-сервера
+QA_DEPLOY_USER      = SSH user
+QA_DEPLOY_SSH_KEY   = приватный ключ qa_deploy_key
+QA_DEPLOY_PATH      = /opt/putevka-qa
+QA_DATABASE_URL     = postgresql://putevka_qa:ПАРОЛЬ@DB_HOST:5432/putevka_qa?sslmode=disable
+QA_DOMAIN           = qa.example.com
+</code></pre></div>
+<p>Назначение secrets:</p>
+<div class="highlight"><pre><span></span><code>QA_DEPLOY_HOST      куда GitHub Actions подключается по SSH
+QA_DEPLOY_USER      пользователь на QA-сервере
+QA_DEPLOY_SSH_KEY   приватный SSH-ключ для этого пользователя
+QA_DEPLOY_PATH      директория, где лежит compose и .env
+QA_DATABASE_URL     строка подключения к отдельной QA PostgreSQL базе
+QA_DOMAIN           публичный домен QA-контура
+</code></pre></div>
+<p>Опциональный secret <code>QA_DEPLOY_ENV_FILE</code> хранит остальные переменные приложения:</p>
+<div class="highlight"><pre><span></span><code>SECRET_KEY=сложный-django-secret
+DEBUG=false
+RUN_BACKGROUND_WORKERS=false
+
+TG_TOKEN_ADMIN=
+TG_TOKEN_USERS=
+TELEGRAM_STAFF_CHAT_IDS={}
+TELEGRAM_LOG_CHAT_ID=
+TG_BOT_USERS_USERNAME=
+
+YC_EMAIL_USER=
+YC_EMAIL_PASSWORD=
+DEFAULT_FROM_EMAIL=
+CONTACT_EMAIL=talents@putevka-v-zhizn.ru
+
+YANDEX_DISK_OAUTH_TOKEN=
+DOZZLE_PORT=8080
+
+DJANGO_SUPERUSER_USERNAME=admin
+DJANGO_SUPERUSER_EMAIL=admin@example.com
+DJANGO_SUPERUSER_PASSWORD=сложный-пароль
+</code></pre></div>
+<p>Не добавляй в <code>QA_DEPLOY_ENV_FILE</code> эти значения, workflow запишет их сам:</p>
+<div class="highlight"><pre><span></span><code>DATABASE_URL=
+APP_IMAGE=
+QA_DOMAIN=
+ALLOWED_HOSTS=
+CSRF_TRUSTED_ORIGINS=
+BASE_URL=
+</code></pre></div>
+<p>Если какая-то переменная указана и в <code>QA_DEPLOY_ENV_FILE</code>, и дописывается workflow ниже по файлу, итоговое значение будет тем, которое workflow записал последним. Поэтому <code>DATABASE_URL</code>, <code>APP_IMAGE</code>, <code>QA_DOMAIN</code>, <code>ALLOWED_HOSTS</code>, <code>CSRF_TRUSTED_ORIGINS</code> и <code>BASE_URL</code> лучше не дублировать.</p>
+<h3 id="ghcr-docker-image">GHCR и Docker image</h3>
+<p>QA workflow собирает image в GitHub Actions и публикует его в GitHub Container Registry:</p>
+<div class="highlight"><pre><span></span><code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;:qa-&lt;commit-sha&gt;
+ghcr.io/&lt;owner&gt;/&lt;repo&gt;:qa-latest
+</code></pre></div>
+<p>На сервер деплоится SHA-tag:</p>
+<div class="highlight"><pre><span></span><code>qa-&lt;commit-sha&gt;
+</code></pre></div>
+<p>Это важно: сервер запускает конкретную сборку, а не случайное состояние ветки.</p>
+<p>Workflow логинится в GHCR на QA-сервере перед <code>docker compose pull</code>. Для этого используется <code>GITHUB_TOKEN</code> текущего workflow. Если package в GHCR приватный и pull не проходит, проверь:</p>
+<ul>
+<li>у workflow есть permission <code>packages: write</code>;</li>
+<li>image публикуется в тот же GitHub owner/repo;</li>
+<li>package в GHCR доступен репозиторию;</li>
+<li>в логах нет ошибки <code>denied</code>, <code>unauthorized</code> или <code>permission_denied</code>.</li>
+</ul>
+<h3 id="qa">Запуск и остановка QA</h3>
+<p>Создай и запушь ветку, которая заканчивается на <code>--qa</code>:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature-something--qa
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>feature-something--qa
+</code></pre></div>
+<p>Workflow <code>Deploy QA</code> соберёт image, запушит его в GHCR, подключится к серверу по SSH, создаст <code>.env</code>, поднимет <code>web</code>, <code>caddy</code> и <code>dozzle</code>. После успешного деплоя сайт должен открыться по HTTPS:</p>
+<div class="highlight"><pre><span></span><code>https://qa.example.com
+</code></pre></div>
+<p>HTTP должен редиректиться на HTTPS:</p>
+<div class="highlight"><pre><span></span><code>http://qa.example.com -&gt; https://qa.example.com
+</code></pre></div>
+<p>Также deploy можно запустить вручную:</p>
+<div class="highlight"><pre><span></span><code>Actions -&gt; Deploy QA -&gt; Run workflow -&gt; action: deploy
+</code></pre></div>
+<p>Чтобы остановить QA:</p>
+<div class="highlight"><pre><span></span><code>Actions -&gt; Deploy QA -&gt; Run workflow -&gt; action: stop
+</code></pre></div>
+<p>Остановка выполняет:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span>down<span class="w"> </span>--remove-orphans
+</code></pre></div>
+<p>Она не удаляет volume с сертификатами Caddy, локальные директории <code>media/</code>, <code>staticfiles/</code>, <code>logs/</code>, Docker images и внешнюю PostgreSQL базу.</p>
+<p>Проверки на сервере:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/opt/putevka-qa
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span>ps
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>web
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>caddy
+</code></pre></div>
+<p>Проверка Django:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>.env<span class="w"> </span>-f<span class="w"> </span>docker-compose.qa.yml<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>check
+</code></pre></div>
+<p>Проверка HTTPS:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://qa.example.com
+curl<span class="w"> </span>-I<span class="w"> </span>https://qa.example.com
+</code></pre></div>
+<p>Ожидаемо:</p>
+<ul>
+<li>HTTP отвечает редиректом на HTTPS;</li>
+<li>HTTPS открывает приложение;</li>
+<li>в логах <code>web</code> нет <code>DisallowedHost</code>;</li>
+<li>формы в приложении не падают с CSRF ошибкой;</li>
+<li>в логах <code>caddy</code> нет ошибок выпуска сертификата.</li>
+</ul>
+<h3 id="troubleshooting-qa">Troubleshooting QA</h3>
+<p>Если workflow падает на SSH:</p>
+<ul>
+<li>проверь <code>QA_DEPLOY_HOST</code>, <code>QA_DEPLOY_USER</code>, <code>QA_DEPLOY_SSH_KEY</code>;</li>
+<li>проверь, что публичный ключ добавлен в <code>~/.ssh/authorized_keys</code>;</li>
+<li>проверь, что сервер доступен по <code>22/tcp</code>;</li>
+<li>проверь, что <code>QA_DEPLOY_USER</code> может выполнить <code>docker ps</code>.</li>
+</ul>
+<p>Если workflow падает с ошибкой Docker socket:</p>
+<div class="highlight"><pre><span></span><code>permission denied while trying to connect to the Docker daemon socket
+</code></pre></div>
+<p>Это значит, что SSH-пользователь из <code>QA_DEPLOY_USER</code> не имеет прав на Docker. Добавь его в группу <code>docker</code>:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span>QA_DEPLOY_USER
+sudo<span class="w"> </span>reboot
+</code></pre></div>
+<p>После перезагрузки зайди на сервер под этим же пользователем и проверь:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+docker<span class="w"> </span>compose<span class="w"> </span>version
+</code></pre></div>
+<p>Команды должны работать без <code>sudo</code>. После этого перезапусти workflow <code>Deploy QA</code>.</p>
+<p>Если workflow падает на <code>docker compose pull</code>:</p>
+<ul>
+<li>проверь, что image появился в GHCR;</li>
+<li>проверь права package в GitHub;</li>
+<li>проверь, что workflow имеет <code>packages: write</code>;</li>
+<li>посмотри ошибку авторизации GHCR в логах Actions.</li>
+</ul>
+<p>Если Caddy не получает сертификат:</p>
+<ul>
+<li>проверь DNS <code>QA_DOMAIN</code>;</li>
+<li>проверь открытость портов <code>80</code> и <code>443</code>;</li>
+<li>проверь, что другой nginx/apache не занимает эти порты;</li>
+<li>посмотри <code>docker compose --env-file .env -f docker-compose.qa.yml logs -f caddy</code>;</li>
+<li>подожди обновления DNS, если запись была создана только что.</li>
+</ul>
+<p>Если сайт открывается, но Django возвращает <code>DisallowedHost</code>:</p>
+<ul>
+<li>проверь, что <code>QA_DOMAIN</code> равен домену без <code>https://</code>;</li>
+<li>проверь, что workflow перезаписал <code>.env</code>;</li>
+<li>проверь внутри <code>.env</code> на сервере значение <code>ALLOWED_HOSTS</code>.</li>
+</ul>
+<p>Если формы падают с CSRF:</p>
+<ul>
+<li>проверь, что <code>CSRF_TRUSTED_ORIGINS=https://qa.example.com</code>;</li>
+<li>проверь, что сайт открывается именно по HTTPS;</li>
+<li>проверь, что браузер не использует старый домен или IP.</li>
+</ul>
+<p>Если приложение не подключается к PostgreSQL:</p>
+<ul>
+<li>проверь <code>QA_DATABASE_URL</code>;</li>
+<li>проверь доступность <code>DB_HOST:5432</code> с QA-сервера;</li>
+<li>проверь <code>listen_addresses</code> в PostgreSQL;</li>
+<li>проверь <code>pg_hba.conf</code>;</li>
+<li>проверь firewall между QA-сервером и PostgreSQL;</li>
+<li>проверь, что база и пользователь созданы именно для QA.</li>
+</ul>
+<p>Если контейнер <code>web</code> постоянно рестартится:</p>
+<ul>
+<li>смотри логи <code>web</code>;</li>
+<li>проверь обязательные env-переменные в <code>QA_DEPLOY_ENV_FILE</code>;</li>
+<li>проверь доступность PostgreSQL;</li>
+<li>проверь, что миграции не падают;</li>
+<li>проверь, что <code>SECRET_KEY</code> задан и <code>DEBUG=false</code>.</li>
+</ul>
+<p>Если <code>action=stop</code> не освобождает порты:</p>
+<ul>
+<li>проверь, что остановлен именно workflow <code>Deploy QA</code>;</li>
+<li>на сервере выполни <code>docker ps</code>;</li>
+<li>если остались старые контейнеры от другого compose project, останови их вручную после проверки.</li>
+</ul>
+<h2 id="ai-worker">AI-worker</h2>
+<p>Для отдельных воркеров используй инструкции <a href="../ai-service/">AI-сервиса</a> и <a href="../telegram-service/">Telegram-сервиса</a>. Для production overlay и отката смотри <a href="../production-logging/">логи production</a>.</p>
+<h2 id="_4">Документация</h2>
+<p>Workflow:</p>
+<div class="highlight"><pre><span></span><code>.github/workflows/deploy-docs.yml
+</code></pre></div>
+<p>Workflow документации собирает сайт на Material for MkDocs из <code>docs/</code> и публикует результат в GitHub Pages. Поиск строится во время сборки и работает в браузере без внешнего сервиса.</p>
+<p>Строгая сборка и локальный предпросмотр из корня репозитория после <a href="../quickstart/#8-docker">создания виртуального окружения</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements-docs</span><span class="p">.</span><span class="n">txt</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">mkdocs</span> <span class="n">build</span> <span class="p">-</span><span class="n">-strict</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">mkdocs</span> <span class="n">serve</span>
+</code></pre></div>
+<h3 id="pr">Публичный предпросмотр из PR</h3>
+<p>При открытии или обновлении PR джоба <strong>Build docs preview</strong> собирает MkDocs
+из текущего коммита. В итогах джобы есть ссылка на публичный сайт, например
+<code>https://putevka-v-zhizn.github.io/docs-previews/pr-123/</code>. Новый коммит
+обновляет сайт по тому же адресу после завершения публикации.</p>
+<p><a href="https://github.com/Putevka-v-zhizn/docs-previews">Репозиторий предпросмотров</a>
+проверяет открытые PR по расписанию и публикует обновившиеся версии на GitHub Pages.
+Публикация может занять несколько минут после завершения проверки в PR.
+Исходный репозиторий и сайт предпросмотров не обмениваются секретами.
+Для PR из форков GitHub может потребовать одобрить запуск проверки в исходном PR.</p>
+<h2 id="postgresql-production">Статистика запросов PostgreSQL в production</h2>
+<p><code>docker-compose.production.yml</code> подключает <code>deploy/postgres/postgresql.conf</code>.
+Workflow <strong>Deploy Production</strong> создаёт <code>pg_stat_statements</code> в <code>POSTGRES_DB</code>
+после готовности базы, в том числе при использовании существующего тома. При
+первом применении Compose пересоздаст контейнер PostgreSQL.</p>
+<p>В Netdata Cloud откройте <strong>Live → Top Queries</strong> на продовом узле после включения
+<code>functions.top_queries</code> у коллектора PostgreSQL. В <strong>Shared Blocks Read</strong>
+видны накопленные чтения блоков мимо буферного кэша PostgreSQL.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
