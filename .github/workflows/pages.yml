@@ -26,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - id: list
         name: Find PR revisions that need publishing
@@ -109,6 +110,8 @@ jobs:
       ready: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - id: artifacts
         name: Check for preview artifacts
         if: needs.build.result != 'skipped'
