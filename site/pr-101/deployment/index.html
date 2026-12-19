@@ -1735,13 +1735,15 @@ docker<span class="w"> </span>compose<span class="w"> </span>version
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">mkdocs</span> <span class="n">serve</span>
 </code></pre></div>
 <h3 id="pr">Публичный предпросмотр из PR</h3>
-<p>При открытии или обновлении PR джоба <strong>Build docs preview</strong> собирает MkDocs
-из текущего коммита. После публикации GitHub Actions добавляет в PR комментарий
+<p>При открытии или обновлении PR с изменениями в <code>docs/</code>, <code>mkdocs.yml</code> или
+<code>requirements-docs.txt</code> джоба <strong>Build docs preview</strong> собирает MkDocs из текущего
+коммита. После публикации GitHub Actions добавляет в PR комментарий
 со ссылкой на публичный сайт, например <code>https://putevka-v-zhizn.github.io/docs-previews/pr-123/</code>.
 При обновлении PR сайт остаётся по тому же адресу, а бот обновляет комментарий
 с номером опубликованного коммита.</p>
 <p><a href="https://github.com/Putevka-v-zhizn/docs-previews">Репозиторий предпросмотров</a>
 проверяет открытые PR по расписанию и публикует обновившиеся версии на GitHub Pages.
+Если подходящих изменений или артефактов сборки нет, новые версии не публикуются.
 Публикация может занять несколько минут после завершения проверки в PR.
 Исходный репозиторий и сайт предпросмотров не обмениваются секретами.
 Для PR из форков GitHub может потребовать одобрить запуск проверки в исходном PR.</p>
