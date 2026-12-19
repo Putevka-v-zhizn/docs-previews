@@ -46,7 +46,7 @@ jobs:
           echo "matrix=$changes" >> "$GITHUB_OUTPUT"
 
   build:
-    name: Build docs for PR #${{ matrix.preview.number }}
+    name: "Build docs for PR #${{ matrix.preview.number }}"
     if: needs.discover.outputs.matrix != '[]'
     needs: discover
     runs-on: ubuntu-latest
@@ -92,7 +92,7 @@ jobs:
 
   publish:
     needs: [discover, build]
-    if: '!cancelled() && needs.discover.result == ''success'' && needs.build.result != ''skipped'''
+    if: ${{ !cancelled() && needs.discover.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -102,6 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: needs.build.result != 'skipped'
         with:
           pattern: docs-pr-*
           path: ${{ runner.temp }}/previews
@@ -135,6 +136,11 @@ jobs:
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m "Update GitHub Pages previews"
             git push
+          fi
+          revision=$(git rev-parse HEAD)
+          published=$(curl -fsS --max-time 10 "${SITE_URL}deployment-revision.txt" || true)
+          if [[ "$published" != "$revision" ]]; then
+            printf '%s\n' "$revision" > site/deployment-revision.txt
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-pages-artifact@v3
@@ -144,7 +150,7 @@ jobs:
 
   deploy:
     needs: publish
-    if: needs.publish.outputs.ready == 'true'
+    if: ${{ !cancelled() && needs.publish.result == 'success' && needs.publish.outputs.ready == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
