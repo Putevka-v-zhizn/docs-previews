@@ -39,7 +39,13 @@ jobs:
               number=$(jq -r '.[0]' <<< "$entry")
               sha=$(jq -r '.[1]' <<< "$entry")
               revision="site/pr-$number/revision.txt"
-              if [[ ! -f "$revision" || "$(< "$revision")" != "$sha" ]]; then
+              if [[ -f "$revision" && "$(< "$revision")" == "$sha" ]]; then
+                continue
+              fi
+              files=$(gh api --paginate --slurp "repos/$SOURCE_REPO/pulls/$number/files?per_page=100")
+              if jq -e 'any(.[][]; [.filename, .previous_filename // ""] | any(
+                startswith("docs/") or . == "mkdocs.yml" or . == "requirements-docs.txt"
+              ))' <<< "$files" >/dev/null; then
                 jq -c '{number: .[0], sha: .[1]}' <<< "$entry"
               fi
             done | jq -sc '.[0:200]')
@@ -49,6 +55,7 @@ jobs:
     name: "Build docs for PR #${{ matrix.preview.number }}"
     if: needs.discover.outputs.matrix != '[]'
     needs: discover
+    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -97,12 +104,26 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
     outputs:
-      ready: ${{ steps.publish.outputs.ready }}
+      ready: ${{ steps.pages.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - id: artifacts
+        name: Check for preview artifacts
         if: needs.build.result != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          names=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            --jq '.artifacts[] | select(.expired == false and (.name | startswith("docs-pr-"))) | .name')
+          if [[ -n "$names" ]]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No preview artifacts to publish.'
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.artifacts.outputs.available == 'true'
         with:
           pattern: docs-pr-*
           path: ${{ runner.temp }}/previews
@@ -137,13 +158,14 @@ jobs:
             git commit -m "Update GitHub Pages previews"
             git push
           fi
-          revision=$(git rev-parse HEAD)
+          revision=$(git rev-parse HEAD:site)
           published=$(curl -fsS --max-time 10 "${SITE_URL}deployment-revision.txt" || true)
           if [[ "$published" != "$revision" ]]; then
             printf '%s\n' "$revision" > site/deployment-revision.txt
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/upload-pages-artifact@v3
+        id: pages
         if: steps.publish.outputs.ready == 'true'
         with:
           path: site
